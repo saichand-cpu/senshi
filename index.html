@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Senshi Martial Arts Academy</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #050505;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #d61f1f;
+      border-radius: 10px;
+    }
+
+    /* NAVBAR */
+
+    nav {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      padding: 20px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(12px);
+      background: rgba(0,0,0,0.4);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 2px;
+    }
+
+    .logo span {
+      color: #ff2b2b;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+      transition: 0.3s;
+      position: relative;
+    }
+
+    nav ul li a:hover {
+      color: #ff2b2b;
+    }
+
+    nav ul li a::after {
+      content: '';
+      width: 0%;
+      height: 2px;
+      background: #ff2b2b;
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      transition: 0.4s;
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    /* HERO */
+
+    .hero {
+      height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero video {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+    }
+
+    .overlay {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to top, #000 5%, rgba(0,0,0,0.5));
+      z-index: -1;
+    }
+
+    .hero-content {
+      max-width: 850px;
+      animation: fadeUp 1.5s ease;
+    }
+
+    .hero h1 {
+      font-size: 5rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: #ff2b2b;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #d7d7d7;
+      margin-bottom: 35px;
+    }
+
+    .hero-btns {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 15px 35px;
+      border-radius: 50px;
+      text-decoration: none;
+      color: white;
+      font-weight: 600;
+      transition: 0.4s;
+      border: 2px solid #ff2b2b;
+    }
+
+    .primary {
+      background: #ff2b2b;
+    }
+
+    .primary:hover {
+      background: transparent;
+      transform: translateY(-4px);
+    }
+
+    .secondary:hover {
+      background: #ff2b2b;
+      transform: translateY(-4px);
+    }
+
+    /* SECTION */
+
+    section {
+      padding: 110px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 70px;
+    }
+
+    .section-title h2 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+    }
+
+    .section-title p {
+      color: #bdbdbd;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    /* ABOUT */
+
+    .about-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 50px;
+      align-items: center;
+    }
+
+    .about-img img {
+      width: 100%;
+      border-radius: 25px;
+      box-shadow: 0 20px 40px rgba(255,0,0,0.2);
+    }
+
+    .about-text h3 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    .about-text p {
+      color: #d0d0d0;
+      line-height: 1.9;
+      margin-bottom: 20px;
+    }
+
+    /* PROGRAMS */
+
+    .programs {
+      background: #0b0b0b;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: linear-gradient(145deg, #111, #191919);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: 0.5s;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 20px 40px rgba(255,0,0,0.2);
+    }
+
+    .card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 25px;
+    }
+
+    .card-content h3 {
+      margin-bottom: 15px;
+      font-size: 1.5rem;
+    }
+
+    .card-content p {
+      color: #c9c9c9;
+      line-height: 1.7;
+    }
+
+    /* STATS */
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      text-align: center;
+    }
+
+    .stat-box {
+      background: #111;
+      padding: 40px;
+      border-radius: 20px;
+    }
+
+    .stat-box h2 {
+      font-size: 3rem;
+      color: #ff2b2b;
+    }
+
+    .stat-box p {
+      margin-top: 10px;
+      color: #ccc;
+    }
+
+    /* TRAINERS */
+
+    .trainers {
+      background: #0a0a0a;
+    }
+
+    .trainer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .trainer-card {
+      text-align: center;
+      background: #111;
+      border-radius: 20px;
+      overflow: hidden;
+      transition: 0.4s;
+    }
+
+    .trainer-card:hover {
+      transform: scale(1.03);
+    }
+
+    .trainer-card img {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+    }
+
+    .trainer-card h3 {
+      margin-top: 20px;
+    }
+
+    .trainer-card p {
+      padding-bottom: 25px;
+      color: #c0c0c0;
+    }
+
+    /* CTA */
+
+    .cta {
+      background:
+        linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+        url('https://images.unsplash.com/photo-1517438476312-10d79c077509?q=80&w=1600&auto=format&fit=crop')
+        center/cover;
+      text-align: center;
+      border-radius: 30px;
+      margin: 80px;
+      padding: 100px 30px;
+    }
+
+    .cta h2 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    .cta p {
+      max-width: 700px;
+      margin: auto;
+      color: #d5d5d5;
+      margin-bottom: 35px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding: 50px 8%;
+      background: #050505;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      text-align: center;
+    }
+
+    footer p {
+      color: #aaa;
+    }
+
+    /* FLOATING BUTTONS */
+
+    .floating-icons {
+      position: fixed;
+      right: 25px;
+      bottom: 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      z-index: 1000;
+    }
+
+    .floating-icons a {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-decoration: none;
+      color: white;
+      font-size: 1.4rem;
+      transition: 0.4s;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+
+    .floating-icons a:hover {
+      transform: scale(1.1);
+    }
+
+    .whatsapp {
+      background: #25D366;
+    }
+
+    .instagram {
+      background: linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);
+    }
+
+    .maps {
+      background: #4285F4;
+    }
+
+    .playstore {
+      background: #111;
+    }
+
+    /* ANIMATION */
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width: 900px) {
+      .hero h1 {
+        font-size: 3rem;
+      }
+
+      nav ul {
+        display: none;
+      }
+
+      .cta {
+        margin: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+
+  <nav>
+    <div class="logo">SEN<span>SHI</span></div>
+
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#programs">Martial Arts</a></li>
+      <li><a href="#trainers">Trainers</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero" id="home">
+
+    <!-- Background Video -->
+    <video autoplay muted loop playsinline>
+      <source
+        src="https://cdn.coverr.co/videos/coverr-man-training-in-gym-1566637901794?download=1080p"
+        type="video/mp4">
+    </video>
+
+    <div class="overlay"></div>
+
+    <div class="hero-content">
+      <h1>Forge Your <span>Warrior Spirit</span></h1>
+
+      <p>
+        Welcome to Senshi Martial Arts Academy — where discipline, power,
+        confidence, and mastery are built through elite martial arts training.
+      </p>
+
+      <div class="hero-btns">
+        <a href="#programs" class="btn primary">Explore Programs</a>
+        <a href="#contact" class="btn secondary">Join Academy</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+
+  <section id="about">
+    <div class="section-title">
+      <h2>About Senshi</h2>
+      <p>
+        Senshi Martial Arts Academy is built for warriors who seek strength,
+        discipline, confidence, and self-defense mastery.
+      </p>
+    </div>
+
+    <div class="about-container">
+
+      <div class="about-img">
+        <img
+          src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?q=80&w=1400&auto=format&fit=crop"
+          alt="Martial Arts">
+      </div>
+
+      <div class="about-text">
+        <h3>Elite Martial Arts Training</h3>
+
+        <p>
+          At Senshi, we combine traditional martial arts values with modern
+          combat techniques. Our academy focuses on physical fitness, mental
+          discipline, confidence building, and real-world self-defense.
+        </p>
+
+        <p>
+          Whether you are a beginner or an advanced fighter, our professional
+          trainers help unlock your true potential.
+        </p>
+
+        <a href="#" class="btn primary">Start Your Journey</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROGRAMS -->
+
+  <section class="programs" id="programs">
+
+    <div class="section-title">
+      <h2>Martial Arts We Teach</h2>
+      <p>
+        Train with world-class combat styles designed for fitness, self-defense,
+        discipline, and competition.
+      </p>
+    </div>
+
+    <div class="cards">
+
+      <div class="card">
+        <img
+          src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1200&auto=format&fit=crop"
+          alt="">
+
+        <div class="card-content">
+          <h3>Karate</h3>
+          <p>
+            Traditional Japanese martial art focused on precision, discipline,
+            and powerful striking techniques.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img
+          src="https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=1200&auto=format&fit=crop"
+          alt="">
+
+        <div class="card-content">
+          <h3>Kickboxing</h3>
+          <p>
+            High-intensity combat training improving speed, endurance, and
+            real fighting skills.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img
+          src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=1200&auto=format&fit=crop"
+          alt="">
+
+        <div class="card-content">
+          <h3>Taekwondo</h3>
+          <p>
+            Dynamic Korean martial art known for explosive kicks,
+            flexibility, and agility.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img
+          src="https://images.unsplash.com/photo-1518611012118-fb3289d6d9c9?q=80&w=1200&auto=format&fit=crop"
+          alt="">
+
+        <div class="card-content">
+          <h3>Brazilian Jiu-Jitsu</h3>
+          <p>
+            Master grappling, submissions, and tactical ground combat training.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- STATS -->
+
+  <section>
+
+    <div class="stats">
+
+      <div class="stat-box">
+        <h2>12+</h2>
+        <p>Years Experience</p>
+      </div>
+
+      <div class="stat-box">
+        <h2>3000+</h2>
+        <p>Students Trained</p>
+      </div>
+
+      <div class="stat-box">
+        <h2>25+</h2>
+        <p>Championship Wins</p>
+      </div>
+
+      <div class="stat-box">
+        <h2>10+</h2>
+        <p>Professional Trainers</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- TRAINERS -->
+
+  <section class="trainers" id="trainers">
+
+    <div class="section-title">
+      <h2>Master Trainers</h2>
+      <p>
+        Learn from experienced martial artists and elite combat professionals.
+      </p>
+    </div>
+
+    <div class="trainer-grid">
+
+      <div class="trainer-card">
+        <img
+          src="https://images.unsplash.com/photo-1566753323558-f4e0952af115?q=80&w=1200&auto=format&fit=crop"
+          alt="">
+
+        <h3>Sensei Akira</h3>
+        <p>Karate Master</p>
+      </div>
+
+      <div class="trainer-card">
+        <img
+          src="https://images.unsplash.com/photo-1541534401786-2077eed87a72?q=80&w=1200&auto=format&fit=crop"
+          alt="">
+
+        <h3>Coach Ryuu</h3>
+        <p>Kickboxing Specialist</p>
+      </div>
+
+      <div class="trainer-card">
+        <img
+          src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1200&auto=format&fit=crop"
+          alt="">
+
+        <h3>Master Kenji</h3>
+        <p>Taekwondo Expert</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CTA -->
+
+  <section class="cta" id="gallery">
+
+    <h2>Train Like A Warrior</h2>
+
+    <p>
+      Unlock discipline, confidence, power, and elite martial arts skills at
+      Senshi Academy. Start your transformation today.
+    </p>
+
+    <a href="#" class="btn primary">Book Free Trial</a>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact">
+
+    <div class="section-title">
+      <h2>Contact Us</h2>
+      <p>
+        Join the premium martial arts academy and begin your warrior journey.
+      </p>
+    </div>
+
+    <div style="text-align:center; line-height:2;">
+      <p><i class="fa-solid fa-location-dot"></i> Hyderabad, India</p>
+      <p><i class="fa-solid fa-phone"></i> +91 9876543210</p>
+      <p><i class="fa-solid fa-envelope"></i> senshiacademy@gmail.com</p>
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <p>© 2026 Senshi Martial Arts Academy. All Rights Reserved.</p>
+  </footer>
+
+  <!-- FLOATING BUTTONS -->
+
+  <div class="floating-icons">
+
+    <!-- WhatsApp -->
+    <a href="https://wa.me/919876543210" class="whatsapp" target="_blank">
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Instagram -->
+    <a href="https://instagram.com/" class="instagram" target="_blank">
+      <i class="fa-brands fa-instagram"></i>
+    </a>
+
+    <!-- Google Maps -->
+    <a href="https://maps.google.com/" class="maps" target="_blank">
+      <i class="fa-solid fa-location-dot"></i>
+    </a>
+
+    <!-- Play Store -->
+    <a href="https://play.google.com/store" class="playstore" target="_blank">
+      <img
+        src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
+        width="32"
+        alt="Play Store">
+    </a>
+
+  </div>
+
+</body>
+</html>
